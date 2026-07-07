@@ -1907,8 +1907,7 @@ mod tests {
     /// not accidentally skipped by the root-level TOML rewriting logic.
     #[test]
     fn nested_pyproject_toml_preserved() {
-        let _preview =
-            uv_preview::test::with_features(&[PreviewFeature::TomlBackwardsCompatibility]);
+        let _preview = uv_preview::test::with_features(&[]);
         let tmp_dir = TempDir::new().unwrap();
 
         fs_err::write(
@@ -1967,8 +1966,7 @@ mod tests {
     /// compatibility with older tools. The original file is preserved as pyproject.toml.orig.
     #[test]
     fn toml_1_1_backward_compatibility() {
-        let _preview =
-            uv_preview::test::with_features(&[PreviewFeature::TomlBackwardsCompatibility]);
+        let _preview = uv_preview::test::with_features(&[]);
         let src = TempDir::new().unwrap();
 
         // A `pyproject.toml` with a TOML 1.1 feature, trailing commas in inline tables.
@@ -2055,8 +2053,7 @@ mod tests {
         "#);
     }
 
-    /// Test that TOML 1.1 features in pyproject.toml trigger auto-detection and rewrite to TOML
-    /// 1.0, even without explicitly enabling `PreviewFeature::TomlBackwardsCompatibility`.
+    /// Test that TOML 1.1 features in pyproject.toml are rewritten by default.
     #[test]
     fn toml_1_1_backward_compatibility_auto_detection() {
         let _preview = uv_preview::test::with_features(&[]);
