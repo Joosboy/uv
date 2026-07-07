@@ -3246,10 +3246,7 @@ pub struct VenvArgs {
     pub relocatable: bool,
 
     /// Don't make the virtual environment relocatable.
-    ///
-    /// Disables the default relocatable behavior when the `relocatable-envs-default` preview
-    /// feature is enabled.
-    #[arg(long, overrides_with("relocatable"), hide = true)]
+    #[arg(long, overrides_with("relocatable"))]
     pub no_relocatable: bool,
 
     #[command(flatten)]

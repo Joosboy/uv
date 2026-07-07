@@ -1391,11 +1391,7 @@ pub async fn run(cli: Cli, global_initialization: GlobalInitialization) -> Resul
                 &cache,
                 &workspace_cache,
                 printer,
-                args.relocatable
-                    || (globals
-                        .preview
-                        .is_enabled(PreviewFeature::RelocatableEnvsDefault)
-                        && !args.no_relocatable),
+                args.relocatable || !args.no_relocatable,
                 globals.preview,
             ))
             .await

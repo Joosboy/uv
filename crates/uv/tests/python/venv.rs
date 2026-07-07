@@ -1700,8 +1700,8 @@ fn verify_pyvenv_cfg() {
     let search_string = format!("uv = {version}");
     pyvenv_cfg.assert(predicates::str::contains(search_string));
 
-    // Not relocatable by default.
-    pyvenv_cfg.assert(predicates::str::contains("relocatable").not());
+    // Relocatable by default.
+    pyvenv_cfg.assert(predicates::str::contains("relocatable = true"));
 }
 
 #[test]
@@ -1816,44 +1816,40 @@ fn no_relocatable_overrides_relocatable_env_var() {
     pyvenv_cfg.assert(predicates::str::contains("relocatable").not());
 }
 
-/// With `relocatable-envs-default` preview feature, venvs are relocatable by default.
+/// Virtual environments are relocatable by default.
 #[test]
-fn relocatable_envs_default_preview() {
+fn relocatable_envs_default() {
     let context = uv_test::test_context!("3.12");
 
-    // Create a virtual environment with the preview feature enabled.
+    // Create a virtual environment with the default settings.
     context
         .venv()
         .arg(context.venv.as_os_str())
         .arg("--clear")
         .arg("--python")
         .arg("3.12")
-        .arg("--preview-features")
-        .arg("relocatable-envs-default")
         .assert()
         .success();
 
     let pyvenv_cfg = context.venv.child("pyvenv.cfg");
     pyvenv_cfg.assert(predicates::path::is_file());
 
-    // Relocatable flag is set by default under preview.
+    // Relocatable flag is set by default.
     pyvenv_cfg.assert(predicates::str::contains("relocatable = true"));
 }
 
-/// With `relocatable-envs-default` preview feature, `--no-relocatable` opts out.
+/// `--no-relocatable` opts out of the relocatable default.
 #[test]
 fn relocatable_envs_default_no_relocatable() {
     let context = uv_test::test_context!("3.12");
 
-    // Create a virtual environment with the preview feature but opt out.
+    // Create a virtual environment but opt out of relocatability.
     context
         .venv()
         .arg(context.venv.as_os_str())
         .arg("--clear")
         .arg("--python")
         .arg("3.12")
-        .arg("--preview-features")
-        .arg("relocatable-envs-default")
         .arg("--no-relocatable")
         .assert()
         .success();
