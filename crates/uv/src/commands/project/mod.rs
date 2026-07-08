@@ -1807,7 +1807,7 @@ impl ProjectEnvironment {
                         uv_virtualenv::OnExisting::Remove(
                             uv_virtualenv::RemovalReason::ManagedEnvironment,
                         ),
-                        uv_preview::is_enabled(PreviewFeature::RelocatableEnvsDefault),
+                        true,
                         false,
                         upgradeable,
                     )?;
@@ -1869,7 +1869,7 @@ impl ProjectEnvironment {
                     uv_virtualenv::OnExisting::Remove(
                         uv_virtualenv::RemovalReason::ManagedEnvironment,
                     ),
-                    uv_preview::is_enabled(PreviewFeature::RelocatableEnvsDefault),
+                    true,
                     false,
                     upgradeable,
                 )?;

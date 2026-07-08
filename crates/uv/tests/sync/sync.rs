@@ -50,7 +50,7 @@ fn sync() -> Result<()> {
     Ok(())
 }
 
-/// With `relocatable-envs-default`, project environments are relocatable by default.
+/// Project environments are relocatable by default.
 #[test]
 fn sync_relocatable_envs_default() -> Result<()> {
     let context = uv_test::test_context!("3.12").with_filtered_counts();
@@ -67,9 +67,7 @@ fn sync_relocatable_envs_default() -> Result<()> {
     )?;
 
     uv_snapshot!(context.filters(), context.sync()
-        .current_dir(project_dir.path())
-        .arg("--preview-features")
-        .arg("relocatable-envs-default"), @"
+        .current_dir(project_dir.path()), @"
     success: true
     exit_code: 0
     ----- stdout -----
