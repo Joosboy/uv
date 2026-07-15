@@ -624,6 +624,10 @@ pub struct ToolUv {
     /// macOS (and ignoring Linux and Windows). On the other hand, `required-environments = ["sys_platform == 'darwin'"]`
     /// would _require_ that any package without a source distribution include a wheel for macOS in
     /// order to be installable.
+    ///
+    /// Note that `required-environments` is limited to platforms that are natively mapped by uv 
+    /// (e.g., Windows, macOS, and Linux). It does not support arbitrary environment markers for 
+    /// other platforms, as uv must be able to statically map the markers to expected wheel tags.
     #[cfg_attr(
         feature = "schemars",
         schemars(

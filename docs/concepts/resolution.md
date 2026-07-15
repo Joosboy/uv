@@ -216,6 +216,12 @@ required-environments = [
 ]
 ```
 
+!!! note
+
+    The `required-environments` setting only supports platforms that are natively mapped by uv 
+    (e.g., Windows, macOS, and Linux). It does not support arbitrary environment markers for 
+    other platforms, as uv must be able to statically map the markers to expected wheel tags.
+
 ## Common marker values
 
 The `environments` and `required-environments` settings accept

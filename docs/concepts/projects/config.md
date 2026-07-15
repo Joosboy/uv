@@ -616,4 +616,10 @@ The `required-environments` setting is only relevant for packages that do not pu
 distribution (like PyTorch), as such packages can _only_ be installed on environments covered by the
 set of pre-built binary distributions (wheels) published by that package.
 
+!!! note
+
+    The `required-environments` setting only supports platforms that are natively mapped by uv 
+    (e.g., Windows, macOS, and Linux). It does not support arbitrary environment markers for 
+    other platforms, as uv must be able to statically map the markers to expected wheel tags.
+
 See the [resolution documentation](../resolution.md#required-environments) for more.
